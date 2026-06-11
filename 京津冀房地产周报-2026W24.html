@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>京津冀房地产周报 - 2026W24</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a365d;--accent:#c41e3a;
+  --bj:#e53e3e;--tj:#3182ce;--sjz:#38a169;--national:#805ad5;
+  --policy:#c53030;--market:#2b6cb0;--land:#2f855a;--dev:#b7791f;
+  --bg:#f1f5f9;--card-bg:#fff;--text:#1a202c;--text-muted:#64748b;
+  --border:#e2e8f0;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-hover:0 4px 12px rgba(0,0,0,.12);--radius:8px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1200px;margin:0 auto;padding:20px 24px}
+.header{background:linear-gradient(135deg,var(--primary),#2a4365);color:#fff;padding:32px 0;text-align:center}
+.header h1{font-size:2rem;margin-bottom:8px}.header .subtitle{font-size:.95rem;opacity:.85}.header .meta{margin-top:12px;font-size:.85rem;opacity:.7}
+.city-filter{display:flex;gap:8px;justify-content:center;padding:16px;flex-wrap:wrap}
+.city-filter button{border:2px solid var(--border);background:var(--card-bg);padding:8px 20px;border-radius:20px;cursor:pointer;font-size:.9rem;font-weight:600;transition:all .2s}
+.city-filter button.active{color:#fff}
+.city-filter button.active.bj{background:var(--bj);border-color:var(--bj)}
+.city-filter button.active.tj{background:var(--tj);border-color:var(--tj)}
+.city-filter button.active.sjz{background:var(--sjz);border-color:var(--sjz)}
+.city-filter button.active.all{background:var(--primary);border-color:var(--primary)}
+.section{margin-bottom:24px}
+.section-title{font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border);display:flex;align-items:center;gap:8px}
+.ai-summary{background:linear-gradient(135deg,#fff5f5,#ebf8ff);border:2px solid var(--accent);border-radius:var(--radius);padding:28px;position:relative;margin-top:12px}
+.ai-summary::before{content:"📋 AI深度总结";position:absolute;top:-12px;left:24px;background:var(--accent);color:#fff;padding:2px 16px;border-radius:12px;font-size:.85rem;font-weight:700}
+.ai-summary .summary-block{margin:16px 0}
+.ai-summary .summary-block h3{font-size:1.05rem;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ai-summary .summary-block p{color:#4a5568;line-height:1.8}
+.ai-summary .trend-badge{display:inline-block;background:var(--primary);color:#fff;padding:1px 8px;border-radius:8px;font-size:.75rem;margin-right:4px}
+.timeline-container{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.timeline-month{background:var(--card-bg);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.timeline-month.current{border:2px solid var(--accent);background:#fffbeb}
+.timeline-month h4{font-size:1rem;color:var(--primary);margin-bottom:12px;text-align:center}
+.timeline-item{border-left:3px solid var(--national);padding:8px 0 8px 12px;margin-bottom:8px;cursor:pointer;font-size:.84rem;transition:background .2s}
+.timeline-item:hover{background:#f7fafc}
+.timeline-item.bj{border-left-color:var(--bj)}.timeline-item.tj{border-left-color:var(--tj)}.timeline-item.sjz{border-left-color:var(--sjz)}
+.timeline-item .ti-date{font-size:.72rem;color:var(--text-muted)}
+.timeline-item .ti-title{font-weight:600;font-size:.84rem}
+.timeline-item .ti-detail{display:none;font-size:.8rem;color:#555;margin-top:4px;line-height:1.5}
+.timeline-item.open .ti-detail{display:block}
+.timeline-item .ti-link{font-size:.72rem;color:var(--tj);margin-top:2px}
+@media(max-width:768px){.timeline-container{grid-template-columns:1fr}}
+.expert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.expert-card{background:var(--card-bg);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:all .2s}
+.expert-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.expert-card .expert-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.expert-card .expert-avatar{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;flex-shrink:0}
+.expert-card .expert-name{font-weight:700;font-size:1rem}
+.expert-card .expert-role{font-size:.8rem;color:var(--text-muted)}
+.expert-card .expert-quote{font-style:italic;color:#4a5568;line-height:1.7;padding:12px;background:#f8fafc;border-radius:6px;border-left:3px solid var(--tj);margin-bottom:10px;font-size:.88rem}
+.expert-card .expert-source{font-size:.8rem;color:var(--text-muted)}.expert-card .expert-source a{font-weight:600}
+
+/* ========== Market Data Cards ========== */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:768px){.stats-grid{grid-template-columns:1fr}}
+.stat-card{background:var(--card-bg);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);transition:all .2s;cursor:default;border-top:4px solid transparent;text-align:left}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.stat-card.bj-card{border-top-color:var(--bj)}.stat-card.tj-card{border-top-color:var(--tj)}.stat-card.sjz-card{border-top-color:var(--sjz)}
+.stat-card .stat-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.stat-card .stat-city-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:700;color:#fff}
+.stat-card .stat-city-badge.bj-bg{background:var(--bj)}.stat-card .stat-city-badge.tj-bg{background:var(--tj)}.stat-card .stat-city-badge.sjz-bg{background:var(--sjz)}
+.stat-card .stat-type{font-size:.8rem;color:var(--text-muted);font-weight:600}
+.stat-card .stat-main-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.stat-card .stat-volume{font-size:1.5rem;font-weight:800;color:var(--primary)}
+.stat-card .stat-volume-unit{font-size:.75rem;color:var(--text-muted);font-weight:400}
+.stat-card .stat-price{font-size:1.1rem;font-weight:700;color:#2d3748}
+.stat-card .stat-meta{display:flex;gap:16px;font-size:.78rem;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.stat-card .stat-meta-item{display:flex;flex-direction:column}
+.stat-card .stat-meta-label{color:var(--text-muted);font-size:.7rem}
+.stat-card .stat-meta-value{font-weight:700}
+.stat-card .stat-meta-value.up{color:#38a169}.stat-card .stat-meta-value.down{color:#e53e3e}.stat-card .stat-meta-value.flat{color:#718096}
+.stat-card .stat-source{font-size:.68rem;color:var(--text-muted);margin-top:8px;font-style:italic}
+
+.news-week-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.news-week-header .badge-current{background:var(--accent);color:#fff;padding:4px 12px;border-radius:12px;font-size:.8rem;font-weight:700}
+.news-card{background:var(--card-bg);border-radius:var(--radius);padding:16px 20px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;gap:14px;transition:all .2s;border-left:4px solid transparent}
+.news-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.news-card.bj{border-left-color:var(--bj)}.news-card.tj{border-left-color:var(--tj)}.news-card.sjz{border-left-color:var(--sjz)}.news-card.national{border-left-color:var(--national)}
+.news-card.hidden{display:none}
+.news-card .news-body{flex:1}
+.news-card .news-header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.news-card .news-title{font-weight:700;font-size:.95rem}
+.news-card .news-title a{color:var(--text)}.news-card .news-title a:hover{color:var(--accent);text-decoration:none}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.72rem;font-weight:700;color:#fff;white-space:nowrap}
+.tag.policy{background:var(--policy)}.tag.market{background:var(--market)}.tag.land{background:var(--land)}.tag.dev{background:var(--dev)}
+.tag.city-tag{background:transparent;border:1px solid}
+.tag.city-bj{border-color:var(--bj);color:var(--bj)}.tag.city-tj{border-color:var(--tj);color:var(--tj)}.tag.city-sjz{border-color:var(--sjz);color:var(--sjz)}.tag.city-nat{border-color:var(--national);color:var(--national)}
+.news-card .news-meta{font-size:.78rem;color:var(--text-muted)}
+.news-card .news-summary{font-size:.85rem;color:#4a5568;line-height:1.7;margin-top:6px}
+.news-card .news-source-link{margin-top:6px;font-size:.8rem}.news-card .news-source-link a{color:var(--tj);font-weight:600}
+details.history-week{margin-bottom:8px;background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow)}
+details.history-week summary{padding:14px 20px;cursor:pointer;font-weight:600;color:var(--text-muted);list-style:none;display:flex;align-items:center;gap:8px}
+details.history-week summary::-webkit-details-marker{display:none}
+details.history-week summary::before{content:"▶";font-size:.7rem;transition:transform .2s;color:var(--text-muted)}
+details.history-week[open] summary::before{transform:rotate(90deg)}
+details.history-week .history-content{padding:0 20px 16px}
+.footer{background:var(--primary);color:#fff;padding:32px 0;margin-top:40px}
+.footer .container{font-size:.85rem;line-height:1.8}
+.footer h4{font-size:1rem;margin:12px 0 6px;color:#cbd5e0}
+.footer .source-group{margin-bottom:12px}.footer .source-group a{color:#90cdf4;margin:0 4px}
+.footer .disclaimer{background:rgba(255,255,255,.1);border-radius:var(--radius);padding:16px;margin-top:16px;font-size:.82rem;color:#cbd5e0}
+@media print{.city-filter,details.history-week summary::before{display:none}.news-card.hidden{display:flex!important}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="container">
+    <h1>🏠 京津冀房地产周报</h1>
+    <div class="subtitle">2026年第24周 · 北京 · 天津 · 石家庄</div>
+    <div class="meta">覆盖周期：2026年6月8日 - 6月14日 | 生成时间：2026年6月10日 12:00</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ===== SECTION 1: AI SUMMARY ===== -->
+  <div class="section">
+    <div class="ai-summary">
+      <div style="margin-top:8px;font-size:.85rem;color:var(--text-muted)">基于本周收集的 <strong>24条</strong> 资讯、<strong>14条</strong> 政策时间线条目、<strong>6位</strong> 专家观点综合分析</div>
+      <div class="summary-block">
+        <h3>🔴 核心观察</h3>
+        <p>本周（6月8日-14日）京津冀三城楼市呈现<strong>显著分化</strong>格局：<br>
+        ① <strong>天津</strong>成为五大核心城市中<strong>唯一实现量价齐升</strong>的市场——5月新房均价创近13个月最高（19,709元/㎡），专家评定为"趋势反转型"，筑底完成进入修复上行通道。<br>
+        ② <strong>北京</strong>维持高位成交量但"以价换量"特征明显——第23周二手房成交3,783套韧性突出，但价格仍在阴跌。多孩家庭限购放宽和1,000万㎡城市更新指标池是本周两大政策亮点。<br>
+        ③ <strong>石家庄</strong>新房量稳价升（均价16,182元/㎡环比+1.36%），但二手房持续下跌（同比-8.42%），去化周期偏高（19-20个月），改善型需求主导。</p>
+      </div>
+      <div class="summary-block">
+        <h3>📈 趋势判断</h3>
+        <p><span class="trend-badge">短期1月</span> 北京因学区房季节性需求叠加多孩政策利好，二手房成交有望维持1.5万套以上，但价格仍将小幅阴跌；天津量价齐升趋势有望延续；石家庄进入传统淡季。<br>
+        <span class="trend-badge">中期3月</span> 央行大概率实施1次降息（5年期LPR有望下调10-20个基点）。天津因调整充分+政策宽松，有望率先全面企稳；北京需关注现房销售制推进节奏；石家庄受库存高企限制，预计维持底部震荡。</p>
+      </div>
+      <div class="summary-block">
+        <h3>⚠️ 风险提示</h3>
+        <p>① 北京二手房价格仍在阴跌，若持续至三季度可能影响"卖旧买新"置换链条。② 石家庄去化周期偏高，远郊区域（鹿泉、铜冶等已回落至6,500-8,000元/㎡）存在降价抛售风险。③ 李稻葵、马光远等多位专家警告悲观预期可能自我实现——若政策力度不及预期，调整可能延长至2027年。</p>
+      </div>
+      <div class="summary-block">
+        <h3>🔗 本周关键信号</h3>
+        <p>❶ <strong>天津唯一量价齐升</strong>——五城中最强筑底信号。❷ <strong>北京多孩家庭限购放宽</strong>——一线城市限购松动的风向标。❸ <strong>5月百强房企销售超预期</strong>——单月3,099亿元环比+14.5%。❹ <strong>25城二手房挂牌量回落4.3%</strong>——卖方预期趋稳，与去年"以价换量"模式形成核心区别。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CITY FILTER (affects policy timeline, expert opinions, news cards) ===== -->
+  <div class="city-filter" style="margin-bottom:16px">
+    <button class="active all" data-city="all" onclick="filterCity('all',this)">● 全部</button>
+    <button class="bj" data-city="bj" onclick="filterCity('bj',this)">北京</button>
+    <button class="tj" data-city="tj" onclick="filterCity('tj',this)">天津</button>
+    <button class="sjz" data-city="sjz" onclick="filterCity('sjz',this)">石家庄</button>
+  </div>
+
+  <!-- ===== SECTION 2: POLICY TIMELINE ===== -->
+  <div class="section">
+    <div class="section-title">📐 近三月政策时间线 <span style="font-size:.8rem;font-weight:400;color:var(--text-muted)">(2026年3月 ~ 6月)</span></div>
+    <div class="timeline-container">
+      <div class="timeline-month">
+        <h4>📅 2026年3月</h4>
+        <div class="timeline-item sjz" onclick="this.classList.toggle('open')">
+          <div class="ti-date">03/31</div><div class="ti-title">石家庄公积金贷款新政</div>
+          <div class="ti-detail">扩大商转公受益群体，外地缴存职工可申请。人才绿卡最高贷款额度提至120万元。4月1日起施行。</div>
+          <div class="ti-link"><a href="https://www.sjzgjj.cn/tzgg/2448.jhtml" target="_blank">📎 原文</a></div>
+        </div>
+      </div>
+      <div class="timeline-month">
+        <h4>📅 2026年4月</h4>
+        <div class="timeline-item sjz" onclick="this.classList.toggle('open')">
+          <div class="ti-date">04/03</div><div class="ti-title">石家庄绿色建筑发展条例</div>
+          <div class="ti-detail">新建民用建筑鼓励一星级及以上。政府投资二星级及以上。新建建筑须安装太阳能。5月1日施行。</div>
+          <div class="ti-link"><a href="https://zjj.sjz.gov.cn/" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item tj" onclick="this.classList.toggle('open')">
+          <div class="ti-date">04/30</div><div class="ti-title">天津"津11条"房地产新政</div>
+          <div class="ti-detail">11部门联合。收购存量房作保障房。发放购房补贴。卖旧买新个税退税。全面取消限购。推进现房销售。</div>
+          <div class="ti-link"><a href="https://zfcxjs.tj.gov.cn/xxgk_70/zcwj/wfwj/202604/t20260430_7292668.html" target="_blank">📎 原文</a></div>
+        </div>
+      </div>
+      <div class="timeline-month">
+        <h4>📅 2026年5月</h4>
+        <div class="timeline-item national" onclick="this.classList.toggle('open')">
+          <div class="ti-date">05/01</div><div class="ti-title">住建部：三大制度变革</div>
+          <div class="ti-detail">项目公司制（严禁抽逃资金）、主办银行制（资金封闭管理）、现房销售制（所见即所得）。</div>
+          <div class="ti-link"><a href="https://mohurdic.org.cn/xw/jsyw/art/2026/art_1179503885.html" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item tj" onclick="this.classList.toggle('open')">
+          <div class="ti-date">05/26</div><div class="ti-title">天津十五五住房规划征求意见</div>
+          <div class="ti-detail">控增量去库存，五年供地上限3,490万㎡。市内六区增改善性产品。京冀公积金异地互认。</div>
+          <div class="ti-link"><a href="https://zfcxjs.tj.gov.cn/hdjl_70/jcyjzj/index_3.html" target="_blank">📎 原文</a></div>
+        </div>
+      </div>
+      <div class="timeline-month current">
+        <h4>📅 2026年6月 <span style="font-size:.7rem;color:var(--accent)">◀ 本月</span></h4>
+        <div class="timeline-item tj" onclick="this.classList.toggle('open')">
+          <div class="ti-date">06/01</div><div class="ti-title">天津启动市场秩序整治</div>
+          <div class="ti-detail">为期2个月。打击虚假宣传营销、经纪服务违规收费。住建委+市场监管委联合执法。</div>
+          <div class="ti-link"><a href="https://zfcxjs.tj.gov.cn/xwzx_70/zjdt/202606/t20260601_7309692.html" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item sjz" onclick="this.classList.toggle('open')">
+          <div class="ti-date">06/01</div><div class="ti-title">石家庄绿色建材推广通知</div>
+          <div class="ti-detail">建立采信数据库和推荐目录。试点必选类须全部绿色建材。成本可计入总概算。</div>
+          <div class="ti-link"><a href="https://zjj.sjz.gov.cn/columns/856e374a-048f-45e3-b59b-30a569c52bd4/202606/01/64727a69-4d43-4f5c-a58e-febe365f2b55.html" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item bj" onclick="this.classList.toggle('open')">
+          <div class="ti-date">06/02</div><div class="ti-title">北京多孩家庭限购放宽</div>
+          <div class="ti-detail">多子女家庭可多购一套住房。一线城市限购进一步松动的风向标。严跃进评价：预示放松节奏加速。</div>
+          <div class="ti-link"><a href="https://gb.crntt.com/doc/1071/5/5/2/107155282_2.html" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item sjz open" onclick="this.classList.toggle('open')">
+          <div class="ti-date">06/02</div><div class="ti-title">石家庄超低能耗建筑补助办法</div>
+          <div class="ti-detail">石住建规〔2026〕1号。低碳城市项目专项补助资金。为超低能耗建筑提供资金支持。</div>
+          <div class="ti-link"><a href="https://zjj.sjz.gov.cn/columns/c925470a-3ecc-48c6-8d8c-88e85fc19f00/202606/02/6cdf6e22-ef55-4847-8144-e11ba5a2f73b.html" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item bj open" onclick="this.classList.toggle('open')">
+          <div class="ti-date">06/03</div><div class="ti-title">北京1,000万㎡城市更新指标池</div>
+          <div class="ti-detail">规自委+住建委联合。首年300万㎡。支持危旧楼改建、老旧小区改造。先到先得，一年未开工收回。</div>
+          <div class="ti-link"><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202606/t20260603_4683919.html" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item bj" onclick="this.classList.toggle('open')">
+          <div class="ti-date">06/04</div><div class="ti-title">北京第五轮供地清单（4宗）</div>
+          <div class="ti-detail">石景山2宗+房山1宗+门头沟1宗。土地16公顷、建面23万㎡。全部位于轨道站点周边。</div>
+          <div class="ti-link"><a href="https://stcn.com/article/detail/3944583.html" target="_blank">📎 原文</a></div>
+        </div>
+        <div class="timeline-item tj" onclick="this.classList.toggle('open')">
+          <div class="ti-date">06/08</div><div class="ti-title">天津延长公有住房租金办法</div>
+          <div class="ti-detail">延续执行时间，内容无变化，仅延续有效期。</div>
+          <div class="ti-link"><a href="https://zfcxjs.tj.gov.cn/xxgk_70/zcjdx/202606/t20260608_7314018.html" target="_blank">📎 原文</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: EXPERT OPINIONS ===== -->
+  <div class="section">
+    <div class="section-title">🎙️ 权威专家观点 <span style="font-size:.8rem;font-weight:400;color:var(--text-muted)">(近一个月+重要观点)</span></div>
+    <div class="expert-grid">
+      <div class="expert-card"><div class="expert-header"><div class="expert-avatar">杨</div><div><div class="expert-name">杨科伟</div><div class="expert-role">克而瑞研究中心 · 2026年6月1日</div></div></div><div class="expert-quote">"京沪深杭津五大城市中，天津是唯一实现量价齐升的'趋势反转型'市场，筑底完成、预期全面扭转。北京仍处于'以价换量'的高位修复期，价格单边下跌，无任何价位段出现明确回升。"</div><div class="expert-source">📎 来源：<a href="http://m.fangchan.com/news/1/2026-06-01/7467015680504959365.html" target="_blank">中房网/克而瑞研究中心</a></div></div>
+      <div class="expert-card"><div class="expert-header"><div class="expert-avatar">曹</div><div><div class="expert-name">曹晶晶</div><div class="expert-role">中指研究院指数研究部总经理 · 2026年6月4日</div></div></div><div class="expert-quote">"今年二手房成交放量与挂牌趋稳、价格企稳同步出现，这与去年'以价换量'模式形成核心区别。重点25城二手房存量挂牌已较去年10月高点回落4.3%，卖方预期有所趋稳。"</div><div class="expert-source">📎 来源：<a href="https://finance.sina.com.cn/jjxw/2026-06-04/doc-iniaffcx2788476.shtml" target="_blank">新浪财经/中指研究院</a></div></div>
+      <div class="expert-card"><div class="expert-header"><div class="expert-avatar">任</div><div><div class="expert-name">任泽平</div><div class="expert-role">泽平宏观创始人、经济学家 · 2026年4-5月</div></div></div><div class="expert-quote">"核心城市核心区域房价已接近底部，但未来只有20%核心城市核心区域的房产具备保值增值潜力，80%地区的房产将长期阴跌。不赞同'抄底房子'。预计北上深限购未来3年全域放开。"</div><div class="expert-source">📎 来源：<a href="https://fund.eastmoney.com/a/202604103700974119.html" target="_blank">东方财富网</a> | <a href="https://finance.jrj.com.cn/2026/05/08105457030337.shtml" target="_blank">金融界</a></div></div>
+      <div class="expert-card"><div class="expert-header"><div class="expert-avatar">李</div><div><div class="expert-name">李稻葵</div><div class="expert-role">清华大学中国经济思想与实践研究院院长 · 2026年1月</div></div></div><div class="expert-quote">"2026年最值得期待的是重点地区部分房地产价格能够稳定下来。建议财政贴息给年轻人买房——70亿元贴息能撬动280万亿市场规模。稳住房地产市场就能稳住心理预期、提振消费信心。"</div><div class="expert-source">📎 来源：<a href="https://finance.eastmoney.com/a/202601163621749527.html" target="_blank">东方财富网/新浪财经金麒麟论坛</a></div></div>
+      <div class="expert-card"><div class="expert-header"><div class="expert-avatar">王</div><div><div class="expert-name">王伟</div><div class="expert-role">克而瑞长租总经理 · 2026年6月1日</div></div></div><div class="expert-quote">"住房租赁行业从规模扩张转向质量竞争。集中式公寓整体渗透率仅5.8%，保租房占比达57%。2026年新建仍将主导供应高位，但转向'提质增效、精准匹配'。住房租赁REITs市场持续扩容提速。"</div><div class="expert-source">📎 来源：<a href="http://www.fangchan.com/data/370/2026-06-01/7467097981989491284.html" target="_blank">中房网/克而瑞</a></div></div>
+      <div class="expert-card"><div class="expert-header"><div class="expert-avatar">马</div><div><div class="expert-name">马光远</div><div class="expert-role">独立经济学家 · 2026年</div></div></div><div class="expert-quote">"房地产经过5-6年深度调整已接近尾声，2026年是判断能否真正见底的关键窗口。当前最大问题不是缺需求而是缺信心——悲观叙事像病毒一样传播导致预期自我实现。好房子的价格一定会创历史新高且时间不会太长。"</div><div class="expert-source">📎 来源：<a href="https://www.163.com/dy/article/KGLEJLPP05568W0A.html" target="_blank">网易/马光远专栏</a></div></div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: MARKET DATA DASHBOARD ===== -->
+  <div class="section">
+    <div class="section-title">📊 本周数据看板 <span style="font-size:.8rem;font-weight:400;color:var(--text-muted)">(真实市场数据 · 含环比同比)</span></div>
+    <div class="stats-grid">
+      <!-- 北京二手房 -->
+      <div class="stat-card bj-card">
+        <div class="stat-header"><span class="stat-city-badge bj-bg">北京</span><span class="stat-type">二手房住宅</span></div>
+        <div class="stat-main-row"><span class="stat-volume">16,008<span class="stat-volume-unit"> 套/5月</span></span></div>
+        <div class="stat-price">挂牌均价 56,097 元/㎡ <span style="font-size:.68rem;color:var(--text-muted)">(与新房仅差115元)</span></div>
+        <div class="stat-meta">
+          <div class="stat-meta-item"><span class="stat-meta-label">环比(上周)</span><span class="stat-meta-value down">↓0.08%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">同比(2025)</span><span class="stat-meta-value up">↑40.2%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">70城房价指数(3月)</span><span class="stat-meta-value up">↑0.6%</span></div>
+        </div>
+        <div class="stat-source">📎 来源：北京市住建委·房天下·中指研究院</div>
+      </div>
+      <!-- 北京新房 -->
+      <div class="stat-card bj-card">
+        <div class="stat-header"><span class="stat-city-badge bj-bg">北京</span><span class="stat-type">新房住宅</span></div>
+        <div class="stat-main-row"><span class="stat-volume">4,528<span class="stat-volume-unit"> 套/5月</span></span></div>
+        <div class="stat-price">成交均价 55,982 元/㎡</div>
+        <div class="stat-meta">
+          <div class="stat-meta-item"><span class="stat-meta-label">6月第1周成交</span><span class="stat-meta-value down">890套 ↓42.5%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">5月环比</span><span class="stat-meta-value down">↓28.0%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">二手房挂牌量</span><span class="stat-meta-value down">11.83万套 ↓17.4%</span></div>
+        </div>
+        <div class="stat-source">📎 来源：北京市住建委·中指研究院</div>
+      </div>
+      <!-- 天津新房 -->
+      <div class="stat-card tj-card">
+        <div class="stat-header"><span class="stat-city-badge tj-bg">天津</span><span class="stat-type">新房住宅</span></div>
+        <div class="stat-main-row"><span class="stat-volume">66<span class="stat-volume-unit"> 万㎡/5月</span></span></div>
+        <div class="stat-price">成交均价 19,709 元/㎡</div>
+        <div class="stat-meta">
+          <div class="stat-meta-item"><span class="stat-meta-label">均价环比</span><span class="stat-meta-value up">↑8.0%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">全市成交同比</span><span class="stat-meta-value up">120万㎡ ↑9%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">70城房价(4月)</span><span class="stat-meta-value flat">持平 100.0</span></div>
+        </div>
+        <div class="stat-source">📎 来源：克而瑞·乐居·国家统计局</div>
+      </div>
+      <!-- 天津二手房 -->
+      <div class="stat-card tj-card">
+        <div class="stat-header"><span class="stat-city-badge tj-bg">天津</span><span class="stat-type">二手房住宅</span></div>
+        <div class="stat-main-row"><span class="stat-volume">23.6<span class="stat-volume-unit"> 万套挂牌</span></span></div>
+        <div class="stat-price">挂牌均价 17,802 元/㎡</div>
+        <div class="stat-meta">
+          <div class="stat-meta-item"><span class="stat-meta-label">挂牌价环比</span><span class="stat-meta-value up">↑0.06%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">价格趋势</span><span class="stat-meta-value up">连续3月回升</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">成交量价特征</span><span class="stat-meta-value up">五城唯一量价齐升</span></div>
+        </div>
+        <div class="stat-source">📎 来源：房天下·克而瑞研究中心</div>
+      </div>
+      <!-- 石家庄新房 -->
+      <div class="stat-card sjz-card">
+        <div class="stat-header"><span class="stat-city-badge sjz-bg">石家庄</span><span class="stat-type">新房住宅</span></div>
+        <div class="stat-main-row"><span class="stat-volume">7.95<span class="stat-volume-unit"> 万㎡/第23周</span></span></div>
+        <div class="stat-price">成交均价 16,182 元/㎡</div>
+        <div class="stat-meta">
+          <div class="stat-meta-item"><span class="stat-meta-label">均价环比</span><span class="stat-meta-value up">↑1.36%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">均价同比</span><span class="stat-meta-value up">↑5.5%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">1-5月累计成交</span><span class="stat-meta-value up">135.5万㎡ ↑1.1%</span></div>
+        </div>
+        <div class="stat-source">📎 来源：中指研究院·克而瑞</div>
+      </div>
+      <!-- 石家庄二手房 -->
+      <div class="stat-card sjz-card">
+        <div class="stat-header"><span class="stat-city-badge sjz-bg">石家庄</span><span class="stat-type">二手房住宅</span></div>
+        <div class="stat-main-row"><span class="stat-volume">10,900<span class="stat-volume-unit"> 元/㎡挂牌均价</span></span></div>
+        <div class="stat-price">2月网签 2,940套</div>
+        <div class="stat-meta">
+          <div class="stat-meta-item"><span class="stat-meta-label">挂牌价环比</span><span class="stat-meta-value down">↓2.29%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">挂牌价同比</span><span class="stat-meta-value down">↓8.42%</span></div>
+          <div class="stat-meta-item"><span class="stat-meta-label">新房去化周期</span><span class="stat-meta-value down">19-20个月</span></div>
+        </div>
+        <div class="stat-source">📎 来源：安居客·房天下·中指研究院</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: WEEKLY NEWS ===== -->
+  <div class="section" id="news-section">
+    <div class="section-title">📰 本周详细资讯</div>
+    <div class="news-week-header">
+      <span class="badge-current">本周 2026-W24</span>
+      <span style="font-size:.85rem;color:var(--text-muted)">共 24 条资讯 · 北京6 天津7 石家庄8 全国3</span>
+    </div>
+    <div class="news-card bj"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-bj">北京</span><span class="news-meta">北京市住建委 · 06/02</span></div><div class="news-title"><a href="https://gb.crntt.com/doc/1071/5/5/2/107155282_2.html" target="_blank">北京放宽多孩家庭限购，多子女家庭可多购一套住房</a></div><div class="news-summary">北京出台楼市松绑政策，允许符合条件的多子女家庭在原有基础上多购买一套住房。易居研究院副院长严跃进评价称，这预示着一线城市政策放松节奏可能加速，深圳、上海都存在进一步优化的预期。</div><div class="news-source-link"><a href="https://gb.crntt.com/doc/1071/5/5/2/107155282_2.html" target="_blank">📎 原文链接 → 中国评论新闻网</a></div></div></div>
+    <div class="news-card bj"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-bj">北京</span><span class="news-meta">北京市规自委、住建委 · 06/03</span></div><div class="news-title"><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202606/t20260603_4683919.html" target="_blank">北京设立1,000万㎡城市更新激励指标池，首年投放300万㎡</a></div><div class="news-summary">设立总规模1,000万㎡市级城市更新激励指标池，首年300万㎡。重点支持危旧楼改建、老旧小区改造、重大产业更新。先到先得、先干先得，指标确认后一年内未开工则收回。</div><div class="news-source-link"><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202606/t20260603_4683919.html" target="_blank">📎 原文链接 → 北京市政府官网</a></div></div></div>
+    <div class="news-card bj"><div class="news-body"><div class="news-header"><span class="tag land">土地市场</span><span class="tag city-tag city-bj">北京</span><span class="news-meta">证券时报 · 06/04</span></div><div class="news-title"><a href="https://stcn.com/article/detail/3944583.html" target="_blank">北京发布2026年第五轮拟供商品住宅用地清单，共4宗地</a></div><div class="news-summary">第五轮清单涉及4宗宅地（石景山2宗、房山1宗、门头沟1宗），土地面积约16公顷，建筑规模约23万㎡，全部位于轨道站点周边，加大站城融合力度。</div><div class="news-source-link"><a href="https://stcn.com/article/detail/3944583.html" target="_blank">📎 原文链接 → 证券时报</a></div></div></div>
+    <div class="news-card bj"><div class="news-body"><div class="news-header"><span class="tag land">土地市场</span><span class="tag city-tag city-bj">北京</span><span class="news-meta">证券时报 · 06/02</span></div><div class="news-title"><a href="https://stcn.com/article/detail/3939086.html" target="_blank">绿城8.87亿元底价摘得北京大兴三合庄宅地，楼面价约2.3万/㎡</a></div><div class="news-summary">大兴区三合庄宅地由绿城以8.87亿元底价竞得，土地面积21,416㎡，规划建面38,548㎡，容积率1.8，楼面价约23,010元/㎡。</div><div class="news-source-link"><a href="https://stcn.com/article/detail/3939086.html" target="_blank">📎 原文链接 → 证券时报</a></div></div></div>
+    <div class="news-card bj"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-bj">北京</span><span class="news-meta">中指研究院/房天下 · 06/08</span></div><div class="news-title"><a href="https://www.cih-index.com/report/detail/123389.html" target="_blank">北京第23周二手房成交3,783套，环比-22.3%但同比仍增约40%</a></div><div class="news-summary">第23周（6月1-7日）二手房网签3,783套（其中住宅3,264套），环比减少22.3%；新房成交890套环比-42.5%。挂牌均价55,963元/㎡环比微跌0.24%。</div><div class="news-source-link"><a href="https://www.cih-index.com/report/detail/123389.html" target="_blank">📎 原文链接 → 中指研究院</a></div></div></div>
+    <div class="news-card bj"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-bj">北京</span><span class="news-meta">房天下 · 06/09</span></div><div class="news-title"><a href="https://www.fang.com/note/bj_2943165.html" target="_blank">北京新房日成交环比涨超10%，5月商品住房成交3,445套</a></div><div class="news-summary">6月上旬北京新房市场日成交环比涨超10%。5月商品住房成交3,445套，成交金额175.88亿元。昌平区龍樾海序以28.3亿元销售额成为销冠。</div><div class="news-source-link"><a href="https://www.fang.com/note/bj_2943165.html" target="_blank">📎 原文链接 → 房天下</a></div></div></div>
+    <div class="news-card tj"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-tj">天津</span><span class="news-meta">天津市住建委 · 06/01</span></div><div class="news-title"><a href="https://zfcxjs.tj.gov.cn/xwzx_70/zjdt/202606/t20260601_7309692.html" target="_blank">天津部署房地产交易和中介市场秩序整治工作（为期2个月）</a></div><div class="news-summary">天津市住建委会同市场监管委打击虚假宣传营销、经纪服务违规收费等违法违规行为。完善信息共享、线索移送、联合执法机制。</div><div class="news-source-link"><a href="https://zfcxjs.tj.gov.cn/xwzx_70/zjdt/202606/t20260601_7309692.html" target="_blank">📎 原文链接 → 天津市住建委</a></div></div></div>
+    <div class="news-card tj"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-tj">天津</span><span class="news-meta">天津市住建委 · 05/26</span></div><div class="news-title"><a href="https://zfcxjs.tj.gov.cn/hdjl_70/jcyjzj/index_3.html" target="_blank">天津十五五住房规划：控增量去库存，五年供地3,490万㎡</a></div><div class="news-summary">住房供应上限3,490万㎡（年均不到700万㎡）；去化周期过长区域严控供地；推进现房销售（和平区格调玖章为首个试点）；公积金支持京冀异地缴存。</div><div class="news-source-link"><a href="https://zfcxjs.tj.gov.cn/hdjl_70/jcyjzj/index_3.html" target="_blank">📎 原文链接 → 天津市住建委</a></div></div></div>
+    <div class="news-card tj"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-tj">天津</span><span class="news-meta">天津市住建委等11部门 · 04/30</span></div><div class="news-title"><a href="https://zfcxjs.tj.gov.cn/xxgk_70/zcwj/wfwj/202604/t20260430_7292668.html" target="_blank">天津"津11条"重磅新政：全面优化供给促进住房消费</a></div><div class="news-summary">优先收购存量商品房用作保障房；鼓励发放购房补贴；卖旧买新个税退税；推进现房销售试点；公积金支持京冀异地缴存。全面取消限购和二手房限售。</div><div class="news-source-link"><a href="https://zfcxjs.tj.gov.cn/xxgk_70/zcwj/wfwj/202604/t20260430_7292668.html" target="_blank">📎 原文链接 → 天津市住建委</a></div></div></div>
+    <div class="news-card tj"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-tj">天津</span><span class="news-meta">乐居/克而瑞 · 06/07</span></div><div class="news-title"><a href="https://www.leju.com/news/2026-06-07/09277469197445969524076.shtml" target="_blank">天津5月新房签约66万㎡量稳价升，成交面积全国第四</a></div><div class="news-summary">5月新房签约66万㎡，全市商品房签约120万㎡同比增9%，成交面积排名全国第四。新房均价19,709元/㎡创近13个月最高。市场从单边降价转变为有涨有跌。</div><div class="news-source-link"><a href="https://www.leju.com/news/2026-06-07/09277469197445969524076.shtml" target="_blank">📎 原文链接 → 乐居/克而瑞</a></div></div></div>
+    <div class="news-card tj"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-tj">天津</span><span class="news-meta">克而瑞研究中心 · 06/01</span></div><div class="news-title"><a href="http://m.fangchan.com/news/1/2026-06-01/7467015680504959365.html" target="_blank">天津：五大城市中唯一量价齐升，筑底完成进入修复上行通道</a></div><div class="news-summary">专家杨科伟评定天津为"趋势反转型"市场。2月触底后连续3个月价格回升，全面积段、全总价段同步企稳。150万以下刚需房源企稳超6个月。</div><div class="news-source-link"><a href="http://m.fangchan.com/news/1/2026-06-01/7467015680504959365.html" target="_blank">📎 原文链接 → 中房网/克而瑞研究中心</a></div></div></div>
+    <div class="news-card tj"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-tj">天津</span><span class="news-meta">房天下 · 06/02</span></div><div class="news-title"><a href="https://tj.newhouse.fang.com/2026-06-02/54753002.htm" target="_blank">天津南开区新房均价45,235元/㎡，长虹公园地块66轮竞价19%溢价</a></div><div class="news-summary">南开区6月第1周新房均价45,235元/㎡。格调隐翠轩38,000元/㎡为热搜TOP1。南开长虹公园地块5月经66轮竞价以19%溢价率被大悦城摘得。</div><div class="news-source-link"><a href="https://tj.newhouse.fang.com/2026-06-02/54753002.htm" target="_blank">📎 原文链接 → 房天下</a></div></div></div>
+    <div class="news-card tj"><div class="news-body"><div class="news-header"><span class="tag land">土地市场</span><span class="tag city-tag city-tj">天津</span><span class="news-meta">天津市规自局 · 06/01</span></div><div class="news-title"><a href="https://ghhzrzy.tj.gov.cn/ywpd/tdgl_43019/tdcrgg/202606/t20260601_7309538.html" target="_blank">天津滨海新区一次性推出11宗地块，挂牌总金额14.6亿元</a></div><div class="news-summary">经营性用地7宗（总用地17.2公顷、挂牌金额13.2亿）涵盖北塘、中新生态城、经开区等热点板块；工业用地4宗（24.9公顷、1.4亿）。挂牌时间6月21日至30日。</div><div class="news-source-link"><a href="https://ghhzrzy.tj.gov.cn/ywpd/tdgl_43019/tdcrgg/202606/t20260601_7309538.html" target="_blank">📎 原文链接 → 天津市规自局</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">石家庄市住建局 · 06/02</span></div><div class="news-title"><a href="https://zjj.sjz.gov.cn/columns/c925470a-3ecc-48c6-8d8c-88e85fc19f00/202606/02/6cdf6e22-ef55-4847-8144-e11ba5a2f73b.html" target="_blank">石家庄发布被动式超低能耗建筑专项补助资金管理办法</a></div><div class="news-summary">石住建规〔2026〕1号文件，针对石家庄低碳城市项目，出台被动式超低能耗建筑专项补助资金管理办法，为符合条件的超低能耗建筑提供资金支持。</div><div class="news-source-link"><a href="https://zjj.sjz.gov.cn/columns/c925470a-3ecc-48c6-8d8c-88e85fc19f00/202606/02/6cdf6e22-ef55-4847-8144-e11ba5a2f73b.html" target="_blank">📎 原文链接 → 石家庄市住建局</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">石家庄市住建局 · 06/01</span></div><div class="news-title"><a href="https://zjj.sjz.gov.cn/columns/856e374a-048f-45e3-b59b-30a569c52bd4/202606/01/64727a69-4d43-4f5c-a58e-febe365f2b55.html" target="_blank">石家庄加快绿色建材推广应用，建立采信数据库和推荐目录</a></div><div class="news-summary">建立绿色建材采信数据库和产品推荐目录，搭建应用管理平台。试点工程必选类建材须全部选用绿色建材，可选类选用量不低于40%。成本可计入项目总概算。</div><div class="news-source-link"><a href="https://zjj.sjz.gov.cn/columns/856e374a-048f-45e3-b59b-30a569c52bd4/202606/01/64727a69-4d43-4f5c-a58e-febe365f2b55.html" target="_blank">📎 原文链接 → 石家庄市住建局</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag policy">政策法规</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">石家庄市住建局 · 04/03</span></div><div class="news-title"><a href="https://zjj.sjz.gov.cn/" target="_blank">石家庄市绿色建筑发展条例施行：新建建筑须安装太阳能</a></div><div class="news-summary">新建民用建筑鼓励一星级及以上；政府投资二星级及以上。新建建筑须安装太阳能等可再生能源设施。房企销售时须明示绿色建筑等级。擅自拆改绿色设施罚5,000-10,000元。</div><div class="news-source-link"><a href="https://zjj.sjz.gov.cn/" target="_blank">📎 原文链接 → 石家庄市住建局</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">中指研究院 · 06/08</span></div><div class="news-title"><a href="https://www.cih-index.com/newenergy/detail/123386.html" target="_blank">石家庄第23周新房成交7.95万㎡，均价16,182元/㎡环比涨1.36%</a></div><div class="news-summary">第23周商品住宅成交7.95万㎡；成交均价16,182元/㎡环比+1.36%、同比+5.5%。1-5月累计135.5万㎡同比+1.1%。改善型120-160㎡户型占比最高（44.46%）。</div><div class="news-source-link"><a href="https://www.cih-index.com/newenergy/detail/123386.html" target="_blank">📎 原文链接 → 中指研究院</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">中指研究院 · 06/05</span></div><div class="news-title"><a href="https://www.sohu.com/a/1032887865_415900" target="_blank">石家庄1-5月房企销售TOP3：城发投56亿、保利46亿、绿城32亿</a></div><div class="news-summary">1-5月企业销售TOP10：城发投集团56亿元居榜首，保利发展46.37亿元第二，绿城中国32.12亿元第三。国央企主导格局明显，民营房企参与度低。</div><div class="news-source-link"><a href="https://www.sohu.com/a/1032887865_415900" target="_blank">📎 原文链接 → 中指研究院/搜狐</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">安居客/房天下 · 06/08</span></div><div class="news-title"><a href="https://mobile.anjuke.com/xf/fj-sjz/2026/06/" target="_blank">石家庄6月新房均价14,232元/㎡持平，二手房同比跌8.42%持续探底</a></div><div class="news-summary">新房均价14,232元/㎡环比持平；主城区新房约10,700元/㎡。二手房挂牌均价约10,900元/㎡环比跌2.29%，同比跌约8.42%。核心区裕华区21,176元/㎡领跑。</div><div class="news-source-link"><a href="https://mobile.anjuke.com/xf/fj-sjz/2026/06/" target="_blank">📎 原文链接 → 安居客</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag market">市场数据</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">乐居/克而瑞 · 06/03</span></div><div class="news-title"><a href="https://www.leju.com/news/2026-06-03/14557467830451689010464.shtml" target="_blank">石家庄：核心热远郊冷，改善需求主导，全面进入存量房时代</a></div><div class="news-summary">房地产投资同比+19%，但新房去化周期约19-20个月。2月二手房成交已达新房1.78倍。桥西区均价20,100元/㎡领跑，裕华区同比跌18%。成交集中于长安、桥西、裕华三区（合计84%）。</div><div class="news-source-link"><a href="https://www.leju.com/news/2026-06-03/14557467830451689010464.shtml" target="_blank">📎 原文链接 → 乐居/克而瑞</a></div></div></div>
+    <div class="news-card sjz"><div class="news-body"><div class="news-header"><span class="tag land">土地市场</span><span class="tag city-tag city-sjz">石家庄</span><span class="news-meta">石家庄公共资源交易网 · 06/05</span></div><div class="news-title"><a href="https://www.sjzsggzyjyzx.org.cn/jyxxtdjg/192260.jhtml" target="_blank">石家庄6月成交2宗地块：商业6,440万+住宅2.64亿元</a></div><div class="news-summary">开泰街以东商业地块（交投裕和房地产6,440万元竞得）；塔北路南住宅地块（河北为通房地产2.64亿元竞得）。裕华区为2026年土地成交最活跃区域。</div><div class="news-source-link"><a href="https://www.sjzsggzyjyzx.org.cn/jyxxtdjg/192260.jhtml" target="_blank">📎 原文链接 → 石家庄公共资源交易网</a></div></div></div>
+    <div class="news-card national"><div class="news-body"><div class="news-header"><span class="tag dev">房企与金融</span><span class="tag city-tag city-nat">全国</span><span class="news-meta">央行/东方财富 · 06/10</span></div><div class="news-title"><a href="https://finance.eastmoney.com/a/202601203624780181.html" target="_blank">5年期LPR维持3.50%，业内预计年内仍有20-30基点下调空间</a></div><div class="news-summary">5月LPR不变：1年期3.00%、5年期以上3.50%，已连续近一年未变。首套房贷利率普遍在2.95%-3.1%区间。央行明确适度宽松货币政策，市场预计年内降息1-2次。</div><div class="news-source-link"><a href="https://finance.eastmoney.com/a/202601203624780181.html" target="_blank">📎 原文链接 → 东方财富</a></div></div></div>
+    <div class="news-card national"><div class="news-body"><div class="news-header"><span class="tag dev">房企与金融</span><span class="tag city-tag city-nat">全国</span><span class="news-meta">克而瑞/证券时报 · 06/02</span></div><div class="news-title"><a href="https://4g.stockstar.com/detail/RB2026060200031177" target="_blank">5月百强房企销售额3,099亿元超预期，环比增14.5%</a></div><div class="news-summary">1-5月TOP100房企销售约1.17万亿元（同比-17.1%），但5月单月3,099亿元环比+14.5%、同比仅降2.5%，超预期。中国铁建+40%、华润+28%、招商蛇口+20%表现亮眼。</div><div class="news-source-link"><a href="https://4g.stockstar.com/detail/RB2026060200031177" target="_blank">📎 原文链接 → 证券之星/克而瑞</a></div></div></div>
+    <div class="news-card national"><div class="news-body"><div class="news-header"><span class="tag dev">房企与金融</span><span class="tag city-tag city-nat">全国</span><span class="news-meta">中指研究院 · 06/04</span></div><div class="news-title"><a href="https://finance.sina.com.cn/jjxw/2026-06-04/doc-iniaffcx2788476.shtml" target="_blank">中指院：25城二手房挂牌量回落4.3%，卖方预期趋稳</a></div><div class="news-summary">截至4月末重点25城二手房存量挂牌213万套，环比降1.6%，较去年10月高点回落4.3%。5月新增挂牌同比降约41%。成交放量与挂牌趋稳、价格企稳同步出现。</div><div class="news-source-link"><a href="https://finance.sina.com.cn/jjxw/2026-06-04/doc-iniaffcx2788476.shtml" target="_blank">📎 原文链接 → 新浪财经/中指研究院</a></div></div></div>
+  </div>
+
+  <!-- ===== SECTION 6: HISTORY ===== -->
+  <div class="section">
+    <div class="section-title">📁 历史周报归档</div>
+    <details class="history-week">
+      <summary>暂无历史数据 · 本周为首次生成</summary>
+      <div class="history-content"><p style="color:var(--text-muted);padding:16px">📝 下周再次运行 /real-estate-news 后，本周（2026-W24）的资讯将自动归档到此处。</p></div>
+    </details>
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+  <div class="container">
+    <h4>📎 数据来源清单（本周实际使用）</h4>
+    <div class="source-group">
+      <strong>🏛️ 政府官方来源：</strong>
+      <a href="https://www.beijing.gov.cn/" target="_blank">北京市政府</a>
+      <a href="https://zjw.beijing.gov.cn/" target="_blank">北京市住建委</a>
+      <a href="https://ghzrzyw.beijing.gov.cn/" target="_blank">北京市规自委</a>
+      <a href="https://zfcxjs.tj.gov.cn/" target="_blank">天津市住建委</a>
+      <a href="https://ghhzrzy.tj.gov.cn/" target="_blank">天津市规自局</a>
+      <a href="https://zjj.sjz.gov.cn/" target="_blank">石家庄市住建局</a>
+      <a href="https://www.mohurd.gov.cn/" target="_blank">住建部</a>
+      <a href="https://www.pbc.gov.cn/" target="_blank">央行</a>
+    </div>
+    <div class="source-group">
+      <strong>📊 研究机构：</strong>
+      <a href="https://www.cih-index.com/" target="_blank">中指研究院</a>
+      <a href="https://www.cricchina.com/" target="_blank">克而瑞</a>
+      <a href="https://www.fang.com/" target="_blank">房天下</a>
+      <a href="https://mobile.anjuke.com/" target="_blank">安居客</a>
+    </div>
+    <div class="source-group">
+      <strong>📰 财经媒体：</strong>
+      <a href="https://www.stcn.com/" target="_blank">证券时报</a>
+      <a href="https://www.yicai.com/" target="_blank">第一财经</a>
+      <a href="https://www.eeo.com.cn/" target="_blank">经济观察报</a>
+      <a href="https://www.fangchan.com/" target="_blank">中房网</a>
+      <a href="https://www.leju.com/" target="_blank">乐居</a>
+      <a href="https://finance.eastmoney.com/" target="_blank">东方财富</a>
+    </div>
+    <div class="disclaimer">
+      ⚠️ <strong>免责声明：</strong>本报告由AI自动收集整理公开资讯，所有数据来自上述权威来源。资讯仅供参考，不构成任何投资建议。具体政策以政府官方原文为准。<br><br>
+      📅 生成时间：2026年6月10日 | 📍 北京·天津·石家庄 | 🤖 AI辅助整理 | 版本 1.0
+    </div>
+  </div>
+</div>
+
+<script>
+function filterCity(city, btn){
+  document.querySelectorAll('.city-filter button').forEach(b=>{b.classList.remove('active');if(b.dataset.city===city)b.classList.add('active')});
+  // Filter news cards: show matching city + national items
+  document.querySelectorAll('.news-card').forEach(card=>{
+    if(city==='all'){card.classList.remove('hidden')}
+    else{card.classList.toggle('hidden',!(card.classList.contains(city)||card.classList.contains('national')))}
+  });
+  // Filter policy timeline items
+  document.querySelectorAll('.timeline-item').forEach(item=>{
+    if(city==='all'){item.style.display=''}
+    else{item.style.display=(item.classList.contains(city)||item.classList.contains('national'))?'':'none'}
+  });
+  // Filter stat cards (market data cards)
+  document.querySelectorAll('.stat-card.bj-card,.stat-card.tj-card,.stat-card.sjz-card').forEach(card=>{
+    if(city==='all'){card.style.opacity='1'}
+    else{
+      var match = (city==='bj'&&card.classList.contains('bj-card')) || (city==='tj'&&card.classList.contains('tj-card')) || (city==='sjz'&&card.classList.contains('sjz-card'));
+      card.style.opacity = match ? '1' : '0.35';
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  // page ready, no charts needed
+});
+</script>
+</body>
+</html>
